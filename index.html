@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f2942" />
+  <title>LIYARA RENT A CAR — Android Rental &amp; Agreement App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
+          },
+          colors: {
+            liyara: {
+              navy: '#0f2942',
+              dark: '#091929',
+              gold: '#d97706',
+              goldLight: '#fef3c7',
+              teal: '#0d9488',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      margin: 0;
+    }
+    .si-hint {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      font-size: 0.74rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .sig-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      width: 100%;
+      height: 165px;
+      display: block;
+      background-color: #ffffff;
+      border-radius: 0.75rem;
+      cursor: crosshair;
+    }
+    /* Custom scrollbar for smooth mobile/desktop view */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .android-shell {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-sheet {
+        display: block !important;
+      }
+      .page-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen sm:py-4">
+
+  <!-- Android-Style App Container -->
+  <div class="android-shell max-w-[480px] sm:max-w-[780px] lg:max-w-[920px] mx-auto bg-slate-50 min-h-screen sm:min-h-[92vh] sm:rounded-[28px] shadow-2xl border border-slate-300 flex flex-col overflow-hidden relative">
+
+    <!-- Android Top App Bar -->
+    <header class="no-print sticky top-0 z-30 bg-liyara-navy text-white px-4 py-3 shadow-md flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-sm shrink-0 shadow">
+          LR
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm sm:text-base tracking-wide truncate">LIYARA RENT A CAR</div>
+          <div class="text-[11px] text-amber-300 truncate">
+            Android Rental &amp; Agreement • <span class="font-normal">වාහන කුලී ගිවිසුම් ඇප්</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openRecordsDrawer()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-600 cursor-pointer flex items-center gap-1">
+          <span>Saved</span>
+          <span id="savedCountBadge" class="px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px]">0</span>
+        </button>
+        <button type="button" onclick="startFreshApplication()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+          + New
+        </button>
+      </div>
+    </header>
+
+    <!-- Stepper / Android Tab Bar -->
+    <nav class="no-print bg-white border-b border-slate-200 px-2 py-2 grid grid-cols-5 gap-1 sticky top-[64px] z-20 shadow-2xs">
+      <button type="button" data-step="0" onclick="goToStep(0)" class="step-tab py-2 px-1 rounded-xl text-center transition cursor-pointer">
+        <div class="text-xs font-extrabold">1. Details</div>
+        <div class="text-[10px] opacity-80">විස්තර</div>
+      </button>
+      <button type="button" data-step="1" onclick="goToStep(1)" class="step-tab py-2 px-1 rounded-xl text-center transition cursor-pointer">
+        <div class="text-xs font-extrabold">2. Docs</div>
+        <div class="text-[10px] opacity-80">ලේඛන</div>
+      </button>
+      <button type="button" data-step="2" onclick="goToStep(2)" class="step-tab py-2 px-1 rounded-xl text-center transition cursor-pointer">
+        <div class="text-xs font-extrabold">3. Terms</div>
+        <div class="text-[10px] opacity-80">කොන්දේසි</div>
+      </button>
+      <button type="button" data-step="3" onclick="goToStep(3)" class="step-tab py-2 px-1 rounded-xl text-center transition cursor-pointer">
+        <div class="text-xs font-extrabold">4. Sign</div>
+        <div class="text-[10px] opacity-80">අත්සන්</div>
+      </button>
+      <button type="button" data-step="4" onclick="goToStep(4)" class="step-tab py-2 px-1 rounded-xl text-center transition cursor-pointer">
+        <div class="text-xs font-extrabold">5. Final</div>
+        <div class="text-[10px] opacity-80">සාරාංශය</div>
+      </button>
+    </nav>
+
+    <!-- Floating Toast Message -->
+    <div id="appToast" class="no-print hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-xl border border-amber-400/50 max-w-[90vw] text-center"></div>
+
+    <!-- Main Scrollable Form Content -->
+    <main class="flex-1 p-4 sm:p-6 pb-28 space-y-5 overflow-y-auto">
+
+      <!-- ================================================================= -->
+      <!-- STEP 1: AGREEMENT, PROVIDER, RENTER, VEHICLE & CHARGES              -->
+      <!-- ================================================================= -->
+      <section id="step-0" class="step-panel space-y-5">
+
+        <!-- Agreement Meta & Provider -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div>
+              <h2 class="font-extrabold text-base text-liyara-navy">Agreement &amp; Provider Details</h2>
+              <p class="si-hint">ගිවිසුම් අංකය, දිනය සහ සැපයුම්කරුගේ විස්තර</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold">Sri Lanka</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Agreement No. / ගිවිසුම් අංකය</label>
+              <input type="text" id="agrNo" placeholder="e.g. LRC-2026-014" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Agreement Date / දිනය</label>
+              <input type="date" id="agrDate" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Authorized Rep. / නියෝජිතයා</label>
+              <input type="text" id="provRep" placeholder="Owner / Agent name" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Business Name</label>
+              <input type="text" id="provName" value="LIYARA RENT A CAR" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">BR No. / ලියාපදිංචි අංකය</label>
+              <input type="text" id="provBr" placeholder="e.g. W/12345" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Provider Tel / Email</label>
+              <input type="text" id="provContact" placeholder="077 XXX XXXX / email" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Provider Address / ව්‍යාපාරික ලිපිනය</label>
+            <input type="text" id="provAddress" placeholder="Chilaw / Colombo - Puttalam Road, Sri Lanka" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Renter / Customer Details -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h2 class="font-extrabold text-base text-liyara-navy">2. Renter Details / කුලීකරුගේ විස්තර</h2>
+            <p class="si-hint">පාරිභෝගිකයාගේ සම්පූර්ණ විස්තර, හැඳුනුම්පත් සහ රියදුරු බලපත්‍ර අංක</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Name / සම්පූර්ණ නම *</label>
+              <input type="text" id="renFullName" placeholder="As on NIC or Passport" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">NIC / Passport No. / ජා.හැ.ප අංකය *</label>
+              <input type="text" id="renNic" placeholder="e.g. 199412304567 or 901234567V" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / දුරකථන අංකය *</label>
+              <input type="tel" id="renPhone" placeholder="07X XXX XXXX" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Driving Licence No. / බලපත්‍ර අංකය *</label>
+              <input type="text" id="renLicenceNo" placeholder="e.g. B4819204" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Licence Class &amp; Expiry</label>
+              <input type="text" id="renLicenceMeta" placeholder="Class B1/B • Exp 2029-05-10" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Permanent Address / ස්ථිර ලිපිනය *</label>
+            <input type="text" id="renAddress" placeholder="House No, Street, Town / District" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Additional Driver / අතිරේක රියදුරු (If any)</label>
+              <input type="text" id="renAddDriver" placeholder="Name, NIC & Licence No." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Guarantor / Emergency Contact / ඇපකරු</label>
+              <input type="text" id="renGuarantor" placeholder="Name & Phone No." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle Details & Handover -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h2 class="font-extrabold text-base text-liyara-navy">3. Vehicle Details / වාහනයේ විස්තර</h2>
+            <p class="si-hint">වාහන වර්ගය, ලියාපදිංචි අංකය, කිලෝමීටර් සහ ඉන්ධන මට්ටම</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Make &amp; Model / වර්ගය</label>
+              <input type="text" id="vehMakeModel" placeholder="e.g. Toyota Axio / Wagon R" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Registration No. / අංකය *</label>
+              <input type="text" id="vehRegNo" placeholder="e.g. WP CAD-4821" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 uppercase focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Colour &amp; Year / වර්ණය හා වර්ෂය</label>
+              <input type="text" id="vehColourYear" placeholder="e.g. Pearl White • 2018" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Handover Odometer (km)</label>
+              <input type="number" id="vehOdoHandover" placeholder="e.g. 68450" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Handover Fuel Level / ඉන්ධන</label>
+              <select id="vehFuelHandover" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-liyara-navy focus:outline-none">
+                <option value="Full Tank (8/8)">Full Tank (8/8)</option>
+                <option value="3/4 Tank (6/8)">3/4 Tank (6/8)</option>
+                <option value="1/2 Tank (4/8)">1/2 Tank (4/8)</option>
+                <option value="1/4 Tank (2/8)">1/4 Tank (2/8)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Accessories Supplied / උපාංග</label>
+              <input type="text" id="vehAccessories" placeholder="Spare wheel, jack, key, licence" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Existing Damage / Scratches / පවතින සීරීම් හා හානි</label>
+            <input type="text" id="vehExistingDamage" placeholder="Note any existing scratches, dents, or marks before handover" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Rental Period & Charges -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h2 class="font-extrabold text-base text-liyara-navy">4. Rental Period &amp; Charges / කාලසීමාව සහ ගාස්තු</h2>
+            <p class="si-hint">භාර ගන්නා/දෙන දින, දෛනික කුලිය, තැන්පතුව සහ කිලෝමීටර් ගාස්තු</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Collection Date &amp; Time</label>
+              <input type="datetime-local" id="renCollectionAt" oninput="recalcRentalSummary()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Return Date &amp; Time</label>
+              <input type="datetime-local" id="renReturnAt" oninput="recalcRentalSummary()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Rental Rate (LKR / Day)</label>
+              <input type="number" id="renDailyRate" value="10000" min="0" step="100" oninput="recalcRentalSummary()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Security Deposit (LKR)</label>
+              <input type="number" id="renDeposit" value="25000" min="0" step="500" oninput="recalcRentalSummary()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Advance / Paid Now (LKR)</label>
+              <input type="number" id="renAdvancePaid" value="10000" min="0" step="500" oninput="recalcRentalSummary()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Included km / Day</label>
+              <input type="number" id="renIncludedKm" value="100" min="0" step="10" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Excess km Rate (LKR / km)</label>
+              <input type="number" id="renExcessRate" value="60" min="0" step="5" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Payment Method / Receipt No.</label>
+              <input type="text" id="renPaymentMeta" placeholder="Cash / Bank / Receipt #001" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-liyara-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Live Calculated Summary Box -->
+          <div id="liveChargeBanner" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2 text-slate-900"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STEP 2: CUSTOMER DOCUMENTS & VEHICLE PHOTOS UPLOAD (ANDROID CAMERA) -->
+      <!-- ================================================================= -->
+      <section id="step-1" class="step-panel hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="font-extrabold text-base text-liyara-navy">Customer Documents &amp; Photo Uploads</h2>
+              <p class="si-hint">ඇන්ඩ්‍රොයිඩ් කැමරාවෙන් හෝ ගැලරියෙන් හැඳුනුම්පත්, බලපත්‍ර සහ වාහන ඡායාරූප එක් කරන්න</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold shrink-0">Camera &amp; Gallery</span>
+          </div>
+
+          <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            Tap any upload box below on your Android device to snap a live photo with your camera, choose an image from Gallery, or attach a PDF/document. Every attached image is previewed below and included in the Final Summary &amp; Print view.
+          </p>
+
+          <div id="docUploadGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STEP 3: TERMS, CONDITIONS & HANDOVER/RETURN CHECKLIST            -->
+      <!-- ================================================================= -->
+      <section id="step-2" class="step-panel hidden space-y-5">
+
+        <!-- Handover & Return Checklist -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h2 class="font-extrabold text-base text-liyara-navy">Handover &amp; Return Inspection Checklist</h2>
+            <p class="si-hint">වාහනය භාර දෙන විට සහ ආපසු ගන්නා විට පරීක්ෂා කළ අංග සලකුණු කරන්න</p>
+          </div>
+
+          <div id="checklistRows" class="space-y-2.5 text-xs sm:text-sm"></div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h2 class="font-extrabold text-base text-liyara-navy">Rental Terms &amp; Conditions / කොන්දේසි</h2>
+            <p class="si-hint">ශ්‍රී ලංකා වාහන කුලී ගිවිසුමේ ප්‍රධාන නියමයන්</p>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-72 overflow-y-auto pr-1">
+            <p><strong>1. Permitted Drivers &amp; Use:</strong> Driven only by the Renter or approved additional driver with a valid licence. No racing, off-road abuse, unauthorized towing/sub-hire, or illegal acts.</p>
+            <p><strong>2. Fuel, Mileage &amp; Deposit:</strong> Return at the agreed fuel level and cleanliness. Excess km beyond the daily allowance is charged at the agreed LKR/km rate. Security deposit is held against fines, fuel/cleaning shortfalls, or damage and refunded after return inspection.</p>
+            <p><strong>3. Accidents, Police &amp; Insurance:</strong> Notify Provider and Sri Lanka Police immediately upon any accident, theft, or breakdown. Do not admit liability or repair without written approval.</p>
+            <p><strong>4. Fines, Late Return &amp; Recovery:</strong> Renter is responsible for traffic fines, expressway tolls, and late return charges. Unapproved late return or non-return may result in police report and lawful GPS/vehicle recovery.</p>
+            <p><strong>5. Governing Law:</strong> Governed by the laws of Sri Lanka.</p>
+          </div>
+
+          <label class="flex items-start gap-2.5 pt-3 border-t border-slate-100 cursor-pointer">
+            <input type="checkbox" id="agreeTermsCheckbox" checked class="mt-1 w-4 h-4 accent-amber-600 rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm font-semibold text-slate-900">
+              Both Provider and Renter confirm all terms, charges, and handover checklist items have been reviewed and accepted.
+              <span class="block si-hint mt-0.5">සියලුම කොන්දේසි, ගාස්තු සහ භාරදීම් ලැයිස්තුව දෙපාර්ශ්වයම පිළිගනිති.</span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STEP 4: LIVE TOUCH SIGNATURES (RENTER, PROVIDER & WITNESS)         -->
+      <!-- ================================================================= -->
+      <section id="step-3" class="step-panel hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h2 class="font-extrabold text-base text-liyara-navy">Live Touch Signatures / සජීවී අත්සන්</h2>
+            <p class="si-hint">ඇඟිල්ලෙන් හෝ Stylus පෑනෙන් පහත කොටු තුළ අත්සන් කරන්න (Clear / Undo පහසුකම් ඇත)</p>
+          </div>
+
+          <!-- Signature Pad 1: Renter -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-slate-900">1. Renter Signature / කුලීකරුගේ අත්සන *</div>
+                <div class="text-[11px] text-slate-500">Sign clearly inside the box below</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="undoSignature('renter')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Undo</button>
+                <button type="button" onclick="clearSignature('renter')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">Clear</button>
+              </div>
+            </div>
+            <div class="border-2 border-dashed border-slate-300 rounded-xl bg-white overflow-hidden">
+              <canvas id="sigCanvas-renter" class="sig-canvas"></canvas>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <input type="text" id="sigRenterSignerName" placeholder="Renter Signatory Name" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+              <input type="datetime-local" id="sigRenterTime" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+            </div>
+          </div>
+
+          <!-- Signature Pad 2: Provider / Authorized Representative -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-slate-900">2. Provider / Authorized Rep. Signature / සැපයුම්කරුගේ අත්සන *</div>
+                <div class="text-[11px] text-slate-500">LIYARA RENT A CAR Owner or Authorized Agent</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="undoSignature('provider')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Undo</button>
+                <button type="button" onclick="clearSignature('provider')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">Clear</button>
+              </div>
+            </div>
+            <div class="border-2 border-dashed border-slate-300 rounded-xl bg-white overflow-hidden">
+              <canvas id="sigCanvas-provider" class="sig-canvas"></canvas>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <input type="text" id="sigProviderSignerName" placeholder="Provider Signatory Name" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+              <input type="datetime-local" id="sigProviderTime" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+            </div>
+          </div>
+
+          <!-- Signature Pad 3: Optional Witness -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-slate-900">3. Witness Signature / සාක්ෂිකරුගේ අත්සන (Optional)</div>
+                <div class="text-[11px] text-slate-500">Optional witness signature if required</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="undoSignature('witness')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Undo</button>
+                <button type="button" onclick="clearSignature('witness')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">Clear</button>
+              </div>
+            </div>
+            <div class="border-2 border-dashed border-slate-300 rounded-xl bg-white overflow-hidden">
+              <canvas id="sigCanvas-witness" class="sig-canvas"></canvas>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <input type="text" id="sigWitnessName" placeholder="Witness Name & NIC (Optional)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+              <input type="text" id="sigWitnessContact" placeholder="Witness Phone / Note (Optional)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STEP 5: COMPLETE COMBINED PREVIEW, PRINT/PDF & SAVE RECORD         -->
+      <!-- ================================================================= -->
+      <section id="step-4" class="step-panel hidden space-y-5">
+        <div class="no-print bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-base text-liyara-navy">Final Combined Application &amp; Agreement</h2>
+            <p class="si-hint">සියලුම විස්තර, ලේඛන සහ අත්සන් ඇතුළත් සම්පූර්ණ පත්‍රය — Save කරන්න හෝ Print/PDF ගන්න</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveCurrentApplicationRecord()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-xs">
+              💾 Save Record
+            </button>
+            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-liyara-navy hover:bg-liyara-dark text-white text-xs sm:text-sm font-bold cursor-pointer shadow-xs">
+              🖨 Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Combined Sheet Container -->
+        <div id="finalCombinedSheet" class="print-only-sheet bg-white rounded-2xl border border-slate-300 p-5 sm:p-7 shadow-sm space-y-5 text-xs sm:text-sm"></div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sticky Android Action Bar -->
+    <footer class="no-print fixed sm:sticky bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3">
+      <button type="button" id="prevStepBtn" onclick="prevStep()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+        ← Back
+      </button>
+
+      <div id="stepIndicatorText" class="text-xs font-bold text-slate-500">Step 1 of 5</div>
+
+      <button type="button" id="nextStepBtn" onclick="nextStep()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer shadow-xs">
+        Next →
+      </button>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SAVED RECORDS DRAWER / MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="recordsModal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-liyara-navy text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Saved Rental Applications</h3>
+          <p class="text-[11px] text-amber-300">සුරැකූ ගිවිසුම් වාර්තා (Load / Print / Delete)</p>
+        </div>
+        <button type="button" onclick="closeRecordsDrawer()" class="text-slate-300 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <div id="savedRecordsList" class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    const RECORDS_STORAGE_KEY = 'liyara_android_rental_records_v1';
+
+    const DOC_SLOTS = [
+      { key: 'nicFront', label: 'NIC / Passport Front', si: 'හැඳුනුම්පත / ගමන් බලපත්‍රය (ඉදිරිපස)' },
+      { key: 'nicBack', label: 'NIC / Passport Back', si: 'හැඳුනුම්පත / ගමන් බලපත්‍රය (පිටුපස)' },
+      { key: 'licenceFront', label: 'Driving Licence Front', si: 'රියදුරු බලපත්‍රය (ඉදිරිපස)' },
+      { key: 'licenceBack', label: 'Driving Licence Back', si: 'රියදුරු බලපත්‍රය (පිටුපස)' },
+      { key: 'addressProof', label: 'Address Proof (Bill / GN)', si: 'ලිපිනය තහවුරු කිරීම (බිල්පත / ග්‍රාම නිලධාරී)' },
+      { key: 'vehiclePhoto', label: 'Vehicle Handover Photo', si: 'වාහනය භාර දෙන විට ඡායාරූපය' }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { key: 'bodyGlass', label: 'Exterior Body, Glass & Lights', si: 'බාහිර බඳ, වීදුරු සහ ලාම්පු' },
+      { key: 'tyresTools', label: 'Tyres, Spare Wheel, Jack & Tools', si: 'ටයර්, අමතර රෝදය, ජැක් සහ මෙවලම්' },
+      { key: 'interiorAc', label: 'Interior Cleanliness, A/C & Audio', si: 'අභ්‍යන්තර පිරිසිදුකම, A/C සහ ශබ්ද පද්ධතිය' },
+      { key: 'keysDocs', label: 'Keys, Revenue Licence & Insurance', si: 'යතුරු, ආදායම් බලපත්‍රය සහ රක්ෂණ කාඩ්පත' }
+    ];
+
+    let currentStep = 0;
+    const totalSteps = 5;
+
+    // Document attachments map: { [key]: { name, type, dataUrl } }
+    let docAttachments = {};
+
+    // Checklist state map: { [key]: { handover: boolean, returnChecked: boolean } }
+    let checklistState = {};
+
+    // Signature pad strokes history per pad name
+    const sigPads = {
+      renter: { strokes: [], currentStroke: [], isDrawing: false },
+      provider: { strokes: [], currentStroke: [], isDrawing: false },
+      witness: { strokes: [], currentStroke: [], isDrawing: false }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('appToast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatLKR(num) {
+      return 'Rs. ' + (Number(num) || 0).toLocaleString('en-LK', { maximumFractionDigits: 0 });
+    }
+
+    function formatDT(val) {
+      if (!val) return '-';
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return val;
+      return d.toLocaleString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function computeDays() {
+      const s = new Date(document.getElementById('renCollectionAt').value);
+      const e = new Date(document.getElementById('renReturnAt').value);
+      if (isNaN(s) || isNaN(e)) return 1;
+      const diffHrs = (e - s) / (1000 * 60 * 60);
+      return Math.max(1, Math.ceil(diffHrs / 24));
+    }
+
+    function recalcRentalSummary() {
+      const days = computeDays();
+      const rate = Number(document.getElementById('renDailyRate').value) || 0;
+      const deposit = Number(document.getElementById('renDeposit').value) || 0;
+      const advance = Number(document.getElementById('renAdvancePaid').value) || 0;
+      const baseTotal = days * rate;
+      const balanceRental = Math.max(0, baseTotal - advance);
+
+      document.getElementById('liveChargeBanner').innerHTML = `
+        <span>Duration: <strong>${days} day(s)</strong></span>
+        <span>Base Rental: <strong>${formatLKR(baseTotal)}</strong></span>
+        <span>Deposit: <strong>${formatLKR(deposit)}</strong></span>
+        <span>Balance Rental: <strong class="text-amber-900">${formatLKR(balanceRental)}</strong></span>
+      `;
+    }
+
+    function goToStep(stepIdx) {
+      currentStep = Math.max(0, Math.min(totalSteps - 1, stepIdx));
+
+      document.querySelectorAll('.step-panel').forEach((panel, idx) => {
+        panel.classList.toggle('hidden', idx !== currentStep);
+      });
+
+      document.querySelectorAll('.step-tab').forEach((tab, idx) => {
+        const active = idx === currentStep;
+        tab.className = `step-tab py-2 px-1 rounded-xl text-center transition cursor-pointer ${
+          active
+            ? 'bg-liyara-navy text-white shadow-xs'
+            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }`;
+      });
+
+      document.getElementById('prevStepBtn').disabled = currentStep === 0;
+      document.getElementById('stepIndicatorText').textContent = `Step ${currentStep + 1} of ${totalSteps}`;
+
+      const nextBtn = document.getElementById('nextStepBtn');
+      if (currentStep === totalSteps - 1) {
+        nextBtn.textContent = '💾 Save Record';
+        nextBtn.onclick = () => saveCurrentApplicationRecord();
+      } else {
+        nextBtn.textContent = 'Next →';
+        nextBtn.onclick = () => nextStep();
+      }
+
+      if (currentStep === 3) {
+        requestAnimationFrame(() => {
+          initAllSignatureCanvases();
+          redrawAllSignatures();
+        });
+      }
+
+      if (currentStep === 4) {
+        renderFinalCombinedSheet();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps - 1) goToStep(currentStep + 1);
+    }
+
+    function prevStep() {
+      if (currentStep > 0) goToStep(currentStep - 1);
+    }
+
+    // Document Upload Cards
+    function renderDocUploadGrid() {
+      const grid = document.getElementById('docUploadGrid');
+      grid.innerHTML = DOC_SLOTS.map(slot => {
+        const item = docAttachments[slot.key];
+        const isImage = item && item.dataUrl && item.dataUrl.startsWith('data:image/');
+        return `
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-bold text-xs sm:text-sm text-slate-900">${escapeHTML(slot.label)}</div>
+                ${item ? `<button type="button" onclick="removeDocAttachment('${slot.key}')" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Remove</button>` : ''}
+              </div>
+              <div class="si-hint mt-0.5">${escapeHTML(slot.si)}</div>
+            </div>
+
+            ${item ? `
+              <div class="rounded-xl overflow-hidden border border-slate-300 bg-white p-2">
+                ${isImage
+                  ? `<img src="${item.dataUrl}" alt="${escapeHTML(slot.label)}" class="w-full h-36 object-cover rounded-lg" />`
+                  : `<div class="py-6 text-center text-xs font-semibold text-slate-700">📄 Attached File: ${escapeHTML(item.name)}</div>`
+                }
+                <div class="text-[11px] text-slate-500 mt-1.5 truncate">${escapeHTML(item.name)}</div>
+              </div>
+            ` : `
+              <label class="py-6 px-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-amber-500 bg-white text-center cursor-pointer transition flex flex-col items-center justify-center gap-1">
+                <span class="text-lg">📷</span>
+                <span class="text-xs font-bold text-liyara-navy">Tap to Capture / Upload</span>
+                <span class="text-[10px] text-slate-400">Camera, Photo or PDF</span>
+                <input type="file" accept="image/*,.pdf" capture="environment" onchange="handleDocFileChange('${slot.key}', event)" class="hidden" />
+              </label>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleDocFileChange(key, event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('Please choose a file under 4 MB for smooth saving.');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        docAttachments[key] = {
+          name: file.name,
+          type: file.type,
+          dataUrl: reader.result
+        };
+        renderDocUploadGrid();
+        showToast(`Attached: ${file.name}`);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function removeDocAttachment(key) {
+      delete docAttachments[key];
+      renderDocUploadGrid();
+      showToast('Attachment removed.');
+    }
+
+    // Checklist Rows
+    function renderChecklist() {
+      const wrap = document.getElementById('checklistRows');
+      wrap.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const st = checklistState[item.key] || { handover: true, returnChecked: false };
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-slate-900">${escapeHTML(item.label)}</div>
+              <div class="si-hint">${escapeHTML(item.si)}</div>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.handover ? 'checked' : ''} onchange="toggleChecklistItem('${item.key}', 'handover', this.checked)" class="w-4 h-4 accent-liyara-navy rounded cursor-pointer" />
+                <span>Handover OK</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.returnChecked ? 'checked' : ''} onchange="toggleChecklistItem('${item.key}', 'returnChecked', this.checked)" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+                <span>Return OK</span>
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleChecklistItem(key, field, checked) {
+      checklistState[key] = checklistState[key] || { handover: false, returnChecked: false };
+      checklistState[key][field] = checked;
+    }
+
+    // Smooth Touch/Pointer Signature Pads
+    function initAllSignatureCanvases() {
+      ['renter', 'provider', 'witness'].forEach(name => {
+        const canvas = document.getElementById(`sigCanvas-${name}`);
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const targetW = Math.max(280, Math.floor(rect.width * dpr));
+        const targetH = Math.max(150, Math.floor(rect.height * dpr));
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = '#0f172a';
+
+        if (!canvas.dataset.bound) {
+          canvas.dataset.bound = '1';
+
+          const getPos = (evt) => {
+            const r = canvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return { x: clientX - r.left, y: clientY - r.top };
+          };
+
+          const startStroke = (evt) => {
+            evt.preventDefault();
+            const pad = sigPads[name];
+            pad.isDrawing = true;
+            pad.currentStroke = [getPos(evt)];
+          };
+
+          const moveStroke = (evt) => {
+            const pad = sigPads[name];
+            if (!pad.isDrawing) return;
+            evt.preventDefault();
+            const pt = getPos(evt);
+            pad.currentStroke.push(pt);
+            redrawSinglePad(name);
+          };
+
+          const endStroke = (evt) => {
+            const pad = sigPads[name];
+            if (!pad.isDrawing) return;
+            if (evt) evt.preventDefault();
+            pad.isDrawing = false;
+            if (pad.currentStroke.length > 0) {
+              pad.strokes.push(pad.currentStroke);
+              pad.currentStroke = [];
+            }
+            redrawSinglePad(name);
+          };
+
+          canvas.addEventListener('pointerdown', startStroke, { passive: false });
+          canvas.addEventListener('pointermove', moveStroke, { passive: false });
+          window.addEventListener('pointerup', endStroke);
+        }
+      });
+    }
+
+    function redrawSinglePad(name) {
+      const canvas = document.getElementById(`sigCanvas-${name}`);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.getBoundingClientRect();
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+
+      const dpr = window.devicePixelRatio || 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#0f172a';
+
+      const pad = sigPads[name];
+      const allStrokes = pad.currentStroke.length ? [...pad.strokes, pad.currentStroke] : pad.strokes;
+
+      allStrokes.forEach(stroke => {
+        if (!stroke.length) return;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x, stroke[i].y);
+        }
+        if (stroke.length === 1) {
+          ctx.lineTo(stroke[0].x + 0.5, stroke[0].y + 0.5);
+        }
+        ctx.stroke();
+      });
+
+      // Subtle baseline guide
+      ctx.save();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(16, rect.height - 28);
+      ctx.lineTo(rect.width - 16, rect.height - 28);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function redrawAllSignatures() {
+      ['renter', 'provider', 'witness'].forEach(redrawSinglePad);
+    }
+
+    function clearSignature(name) {
+      sigPads[name].strokes = [];
+      sigPads[name].currentStroke = [];
+      redrawSinglePad(name);
+    }
+
+    function undoSignature(name) {
+      sigPads[name].strokes.pop();
+      sigPads[name].currentStroke = [];
+      redrawSinglePad(name);
+    }
+
+    function getSignatureDataURL(name) {
+      const pad = sigPads[name];
+      if (!pad || pad.strokes.length === 0) return null;
+      const canvas = document.getElementById(`sigCanvas-${name}`);
+      if (!canvas) return null;
+      return canvas.toDataURL('image/png');
+    }
+
+    // Collect Complete Form Data
+    function collectFormData() {
+      return {
+        agrNo: document.getElementById('agrNo').value.trim(),
+        agrDate: document.getElementById('agrDate').value,
+        provName: document.getElementById('provName').value.trim() || 'LIYARA RENT A CAR',
+        provBr: document.getElementById('provBr').value.trim(),
+        provRep: document.getElementById('provRep').value.trim(),
+        provContact: document.getElementById('provContact').value.trim(),
+        provAddress: document.getElementById('provAddress').value.trim(),
+
+        renFullName: document.getElementById('renFullName').value.trim(),
+        renNic: document.getElementById('renNic').value.trim(),
+        renPhone: document.getElementById('renPhone').value.trim(),
+        renLicenceNo: document.getElementById('renLicenceNo').value.trim(),
+        renLicenceMeta: document.getElementById('renLicenceMeta').value.trim(),
+        renAddress: document.getElementById('renAddress').value.trim(),
+        renAddDriver: document.getElementById('renAddDriver').value.trim(),
+        renGuarantor: document.getElementById('renGuarantor').value.trim(),
+
+        vehMakeModel: document.getElementById('vehMakeModel').value.trim(),
+        vehRegNo: document.getElementById('vehRegNo').value.trim().toUpperCase(),
+        vehColourYear: document.getElementById('vehColourYear').value.trim(),
+        vehOdoHandover: document.getElementById('vehOdoHandover').value.trim(),
+        vehFuelHandover: document.getElementById('vehFuelHandover').value,
+        vehAccessories: document.getElementById('vehAccessories').value.trim(),
+        vehExistingDamage: document.getElementById('vehExistingDamage').value.trim(),
+
+        renCollectionAt: document.getElementById('renCollectionAt').value,
+        renReturnAt: document.getElementById('renReturnAt').value,
+        renDailyRate: Number(document.getElementById('renDailyRate').value) || 0,
+        renDeposit: Number(document.getElementById('renDeposit').value) || 0,
+        renAdvancePaid: Number(document.getElementById('renAdvancePaid').value) || 0,
+        renIncludedKm: Number(document.getElementById('renIncludedKm').value) || 0,
+        renExcessRate: Number(document.getElementById('renExcessRate').value) || 0,
+        renPaymentMeta: document.getElementById('renPaymentMeta').value.trim(),
+
+        agreeTerms: document.getElementById('agreeTermsCheckbox').checked,
+        checklist: JSON.parse(JSON.stringify(checklistState)),
+        docs: JSON.parse(JSON.stringify(docAttachments)),
+
+        signatures: {
+          renterImg: getSignatureDataURL('renter'),
+          renterName: document.getElementById('sigRenterSignerName').value.trim() || document.getElementById('renFullName').value.trim(),
+          renterTime: document.getElementById('sigRenterTime').value,
+          renterStrokes: JSON.parse(JSON.stringify(sigPads.renter.strokes)),
+
+          providerImg: getSignatureDataURL('provider'),
+          providerName: document.getElementById('sigProviderSignerName').value.trim() || document.getElementById('provRep').value.trim(),
+          providerTime: document.getElementById('sigProviderTime').value,
+          providerStrokes: JSON.parse(JSON.stringify(sigPads.provider.strokes)),
+
+          witnessImg: getSignatureDataURL('witness'),
+          witnessName: document.getElementById('sigWitnessName').value.trim(),
+          witnessContact: document.getElementById('sigWitnessContact').value.trim(),
+          witnessStrokes: JSON.parse(JSON.stringify(sigPads.witness.strokes))
+        }
+      };
+    }
+
+    // Render Combined Final Sheet
+    function renderFinalCombinedSheet() {
+      const d = collectFormData();
+      const days = computeDays();
+      const baseTotal = days * d.renDailyRate;
+      const balanceRental = Math.max(0, baseTotal - d.renAdvancePaid);
+
+      const attachedEntries = DOC_SLOTS.filter(s => d.docs[s.key]);
+      const docsHtml = attachedEntries.length === 0
+        ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">No document photos/files attached yet. Go to Step 2 (Docs) to attach NIC, Licence, Address Proof, or Vehicle photos.</div>`
+        : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${attachedEntries.map(slot => {
+              const att = d.docs[slot.key];
+              const isImg = att.dataUrl && att.dataUrl.startsWith('data:image/');
+              return `
+                <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50/60">
+                  <div class="text-xs font-bold text-slate-900">${escapeHTML(slot.label)} <span class="font-normal text-slate-500">(${escapeHTML(slot.si)})</span></div>
+                  ${isImg
+                    ? `<img src="${att.dataUrl}" alt="${escapeHTML(slot.label)}" class="mt-2 w-full h-40 object-cover rounded-lg border border-slate-200" />`
+                    : `<div class="mt-2 py-4 text-center text-xs text-slate-700 bg-white rounded-lg border border-slate-200">📄 ${escapeHTML(att.name)}</div>`
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>`;
+
+      const checklistHtml = CHECKLIST_ITEMS.map(item => {
+        const st = d.checklist[item.key] || { handover: true, returnChecked: false };
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-b-0 text-xs">
+            <span class="font-semibold text-slate-800">${escapeHTML(item.label)} <span class="text-slate-500 font-normal">(${escapeHTML(item.si)})</span></span>
+            <span class="font-bold text-slate-900">Handover: ${st.handover ? '☑ OK' : '☐'} &nbsp;|&nbsp; Return: ${st.returnChecked ? '☑ OK' : '☐'}</span>
+          </div>
+        `;
+      }).join('');
+
+      const sigBlock = (title, siTitle, imgUrl, signerName, metaLine) => `
+        <div class="border border-slate-300 rounded-xl p-3 bg-slate-50/40 flex flex-col justify-between">
+          <div>
+            <div class="font-bold text-xs text-liyara-navy">${escapeHTML(title)}</div>
+            <div class="si-hint">${escapeHTML(siTitle)}</div>
+            <div class="mt-2 h-24 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden">
+              ${imgUrl
+                ? `<img src="${imgUrl}" alt="${escapeHTML(title)}" class="max-h-full max-w-full object-contain" />`
+                : `<span class="text-[11px] text-slate-400 italic">Not signed</span>`
+              }
+            </div>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-slate-200 text-xs text-slate-700">
+            <div><strong>Name:</strong> ${escapeHTML(signerName || '-')}</div>
+            ${metaLine ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(metaLine)}</div>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('finalCombinedSheet').innerHTML = `
+        <!-- Header Banner -->
+        <div class="border-b-2 border-liyara-navy pb-3 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="text-xl font-extrabold text-liyara-navy tracking-wide">${escapeHTML(d.provName)}</div>
+            <div class="text-xs font-bold text-amber-700">VEHICLE RENTAL APPLICATION &amp; AGREEMENT • වාහන කුලී අයදුම්පත සහ ගිවිසුම</div>
+            <div class="text-xs text-slate-600 mt-1">${escapeHTML(d.provAddress || 'Sri Lanka')} ${d.provContact ? '• ' + escapeHTML(d.provContact) : ''} ${d.provBr ? '• BR: ' + escapeHTML(d.provBr) : ''}</div>
+          </div>
+          <div class="text-xs bg-slate-100 px-3 py-2 rounded-xl border border-slate-200">
+            <div><strong>Agreement No:</strong> ${escapeHTML(d.agrNo || 'Pending')}</div>
+            <div><strong>Date:</strong> ${escapeHTML(d.agrDate || '-')}</div>
+          </div>
+        </div>
+
+        <!-- Renter & Vehicle Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+            <div class="font-extrabold text-liyara-navy uppercase text-xs mb-1">Renter Details / කුලීකරු</div>
+            <div><strong>Name:</strong> ${escapeHTML(d.renFullName || '-')}</div>
+            <div><strong>NIC / Passport:</strong> ${escapeHTML(d.renNic || '-')}</div>
+            <div><strong>Phone:</strong> ${escapeHTML(d.renPhone || '-')}</div>
+            <div><strong>Driving Licence:</strong> ${escapeHTML(d.renLicenceNo || '-')} ${d.renLicenceMeta ? '(' + escapeHTML(d.renLicenceMeta) + ')' : ''}</div>
+            <div><strong>Address:</strong> ${escapeHTML(d.renAddress || '-')}</div>
+            ${d.renAddDriver ? `<div><strong>Add. Driver:</strong> ${escapeHTML(d.renAddDriver)}</div>` : ''}
+            ${d.renGuarantor ? `<div><strong>Guarantor:</strong> ${escapeHTML(d.renGuarantor)}</div>` : ''}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+            <div class="font-extrabold text-liyara-navy uppercase text-xs mb-1">Vehicle &amp; Rental / වාහනය සහ කුලිය</div>
+            <div><strong>Vehicle:</strong> ${escapeHTML(d.vehMakeModel || '-')} (${escapeHTML(d.vehRegNo || '-')})</div>
+            <div><strong>Colour / Year:</strong> ${escapeHTML(d.vehColourYear || '-')}</div>
+            <div><strong>Handover Odo / Fuel:</strong> ${escapeHTML(d.vehOdoHandover ? Number(d.vehOdoHandover).toLocaleString() + ' km' : '-')} • ${escapeHTML(d.vehFuelHandover)}</div>
+            <div><strong>Pickup → Return:</strong> ${formatDT(d.renCollectionAt)} → ${formatDT(d.renReturnAt)} (${days}d)</div>
+            <div><strong>Mileage Rule:</strong> ${d.renIncludedKm} km/day • Excess: ${formatLKR(d.renExcessRate)}/km</div>
+            ${d.vehExistingDamage ? `<div><strong>Existing Marks:</strong> ${escapeHTML(d.vehExistingDamage)}</div>` : ''}
+          </div>
+        </div>
+
+        <!-- Financial Summary -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs">
+          <div><span class="text-slate-600 block">Daily Rate</span><strong>${formatLKR(d.renDailyRate)}/day</strong></div>
+          <div><span class="text-slate-600 block">Est. Base (${days}d)</span><strong>${formatLKR(baseTotal)}</strong></div>
+          <div><span class="text-slate-600 block">Security Deposit</span><strong>${formatLKR(d.renDeposit)}</strong></div>
+          <div><span class="text-slate-600 block">Paid / Balance</span><strong>${formatLKR(d.renAdvancePaid)} / ${formatLKR(balanceRental)}</strong></div>
+        </div>
+
+        <!-- Checklist -->
+        <div>
+          <div class="font-extrabold text-xs uppercase text-liyara-navy mb-1.5">Handover &amp; Return Checklist / පරීක්ෂණ ලැයිස්තුව</div>
+          <div class="border border-slate-200 rounded-xl px-3 py-1 bg-white">${checklistHtml}</div>
+        </div>
+
+        <!-- Attached Documents -->
+        <div class="page-break-before">
+          <div class="font-extrabold text-xs uppercase text-liyara-navy mb-2">Attached Documents &amp; Photos (${attachedEntries.length}) / ඇමුණුම්</div>
+          ${docsHtml}
+        </div>
+
+        <!-- Captured Signatures -->
+        <div>
+          <div class="font-extrabold text-xs uppercase text-liyara-navy mb-2">Captured Signatures / සටහන් කළ අත්සන්</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${sigBlock(
+              'Renter Signature',
+              'කුලීකරුගේ අත්සන',
+              d.signatures.renterImg,
+              d.signatures.renterName,
+              d.signatures.renterTime ? 'Signed: ' + formatDT(d.signatures.renterTime) : ''
+            )}
+            ${sigBlock(
+              'Provider Signature',
+              'සැපයුම්කරුගේ අත්සන',
+              d.signatures.providerImg,
+              d.signatures.providerName,
+              d.signatures.providerTime ? 'Signed: ' + formatDT(d.signatures.providerTime) : ''
+            )}
+            ${sigBlock(
+              'Witness Signature',
+              'සාක්ෂිකරුගේ අත්සන',
+              d.signatures.witnessImg,
+              d.signatures.witnessName,
+              d.signatures.witnessContact
+            )}
+          </div>
+        </div>
+      `;
+    }
+
+    // Local Records Save / Load / Delete
+    function getSavedRecords() {
+      try {
+        const raw = localStorage.getItem(RECORDS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateSavedBadge() {
+      const list = getSavedRecords();
+      document.getElementById('savedCountBadge').textContent = list.length;
+    }
+
+    function saveCurrentApplicationRecord() {
+      const data = collectFormData();
+      if (!data.renFullName && !data.vehRegNo) {
+        showToast('Please enter at least Renter Name or Vehicle Reg No. before saving.');
+        return;
+      }
+
+      const records = getSavedRecords();
+      const record = {
+        id: 'app_' + Date.now().toString(36),
+        savedAt: new Date().toISOString(),
+        data
+      };
+      records.unshift(record);
+
+      try {
+        localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(records));
+        updateSavedBadge();
+        showToast(`Saved application for ${data.renFullName || data.vehRegNo}!`);
+      } catch (e) {
+        showToast('Storage full (large photos). Try removing heavy photos or printing to PDF.');
+      }
+    }
+
+    function openRecordsDrawer() {
+      const records = getSavedRecords();
+      const container = document.getElementById('savedRecordsList');
+
+      if (records.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">No saved applications yet. Complete details and tap "Save Record".</div>`;
+      } else {
+        container.innerHTML = records.map(rec => {
+          const d = rec.data || {};
+          const docCount = Object.keys(d.docs || {}).length;
+          return `
+            <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-900 truncate">${escapeHTML(d.renFullName || 'Unnamed Renter')} • <span class="text-liyara-navy">${escapeHTML(d.vehRegNo || 'No Reg')}</span></div>
+                <div class="text-xs text-slate-500 mt-0.5">Agr: ${escapeHTML(d.agrNo || '-')} • ${docCount} doc(s) • Saved ${formatDT(rec.savedAt)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="loadSavedRecord('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-liyara-navy text-white text-xs font-bold cursor-pointer">Load</button>
+                <button type="button" onclick="deleteSavedRecord('${rec.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const modal = document.getElementById('recordsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRecordsDrawer() {
+      const modal = document.getElementById('recordsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function loadSavedRecord(id) {
+      const records = getSavedRecords();
+      const rec = records.find(r => r.id === id);
+      if (!rec || !rec.data) return;
+      const d = rec.data;
+
+      document.getElementById('agrNo').value = d.agrNo || '';
+      document.getElementById('agrDate').value = d.agrDate || '';
+      document.getElementById('provName').value = d.provName || 'LIYARA RENT A CAR';
+      document.getElementById('provBr').value = d.provBr || '';
+      document.getElementById('provRep').value = d.provRep || '';
+      document.getElementById('provContact').value = d.provContact || '';
+      document.getElementById('provAddress').value = d.provAddress || '';
+
+      document.getElementById('renFullName').value = d.renFullName || '';
+      document.getElementById('renNic').value = d.renNic || '';
+      document.getElementById('renPhone').value = d.renPhone || '';
+      document.getElementById('renLicenceNo').value = d.renLicenceNo || '';
+      document.getElementById('renLicenceMeta').value = d.renLicenceMeta || '';
+      document.getElementById('renAddress').value = d.renAddress || '';
+      document.getElementById('renAddDriver').value = d.renAddDriver || '';
+      document.getElementById('renGuarantor').value = d.renGuarantor || '';
+
+      document.getElementById('vehMakeModel').value = d.vehMakeModel || '';
+      document.getElementById('vehRegNo').value = d.vehRegNo || '';
+      document.getElementById('vehColourYear').value = d.vehColourYear || '';
+      document.getElementById('vehOdoHandover').value = d.vehOdoHandover || '';
+      document.getElementById('vehFuelHandover').value = d.vehFuelHandover || 'Full Tank (8/8)';
+      document.getElementById('vehAccessories').value = d.vehAccessories || '';
+      document.getElementById('vehExistingDamage').value = d.vehExistingDamage || '';
+
+      document.getElementById('renCollectionAt').value = d.renCollectionAt || '';
+      document.getElementById('renReturnAt').value = d.renReturnAt || '';
+      document.getElementById('renDailyRate').value = d.renDailyRate ?? 10000;
+      document.getElementById('renDeposit').value = d.renDeposit ?? 25000;
+      document.getElementById('renAdvancePaid').value = d.renAdvancePaid ?? 0;
+      document.getElementById('renIncludedKm').value = d.renIncludedKm ?? 100;
+      document.getElementById('renExcessRate').value = d.renExcessRate ?? 60;
+      document.getElementById('renPaymentMeta').value = d.renPaymentMeta || '';
+
+      document.getElementById('agreeTermsCheckbox').checked = d.agreeTerms !== false;
+      checklistState = d.checklist || {};
+      docAttachments = d.docs || {};
+
+      if (d.signatures) {
+        sigPads.renter.strokes = d.signatures.renterStrokes || [];
+        sigPads.provider.strokes = d.signatures.providerStrokes || [];
+        sigPads.witness.strokes = d.signatures.witnessStrokes || [];
+        document.getElementById('sigRenterSignerName').value = d.signatures.renterName || '';
+        document.getElementById('sigRenterTime').value = d.signatures.renterTime || '';
+        document.getElementById('sigProviderSignerName').value = d.signatures.providerName || '';
+        document.getElementById('sigProviderTime').value = d.signatures.providerTime || '';
+        document.getElementById('sigWitnessName').value = d.signatures.witnessName || '';
+        document.getElementById('sigWitnessContact').value = d.signatures.witnessContact || '';
+      }
+
+      renderDocUploadGrid();
+      renderChecklist();
+      recalcRentalSummary();
+      closeRecordsDrawer();
+      goToStep(4);
+      showToast('Loaded saved application.');
+    }
+
+    function deleteSavedRecord(id) {
+      const filtered = getSavedRecords().filter(r => r.id !== id);
+      localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(filtered));
+      updateSavedBadge();
+      openRecordsDrawer();
+      showToast('Record deleted.');
+    }
+
+    function startFreshApplication() {
+      const now = new Date();
+      const plus2Days = new Date(now);
+      plus2Days.setDate(now.getDate() + 2);
+      const localIsoNow = now.toISOString().slice(0, 16);
+
+      document.getElementById('agrNo').value = 'LRC-' + String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('agrDate').value = now.toISOString().slice(0, 10);
+      ['provBr', 'provRep', 'provContact', 'provAddress',
+       'renFullName', 'renNic', 'renPhone', 'renLicenceNo', 'renLicenceMeta', 'renAddress', 'renAddDriver', 'renGuarantor',
+       'vehMakeModel', 'vehRegNo', 'vehColourYear', 'vehOdoHandover', 'vehAccessories', 'vehExistingDamage', 'renPaymentMeta',
+       'sigRenterSignerName', 'sigProviderSignerName', 'sigWitnessName', 'sigWitnessContact'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      document.getElementById('renCollectionAt').value = localIsoNow;
+      document.getElementById('renReturnAt').value = plus2Days.toISOString().slice(0, 16);
+      document.getElementById('sigRenterTime').value = localIsoNow;
+      document.getElementById('sigProviderTime').value = localIsoNow;
+      document.getElementById('renDailyRate').value = 10000;
+      document.getElementById('renDeposit').value = 25000;
+      document.getElementById('renAdvancePaid').value = 10000;
+      document.getElementById('renIncludedKm').value = 100;
+      document.getElementById('renExcessRate').value = 60;
+
+      docAttachments = {};
+      CHECKLIST_ITEMS.forEach(item => {
+        checklistState[item.key] = { handover: true, returnChecked: false };
+      });
+      clearSignature('renter');
+      clearSignature('provider');
+      clearSignature('witness');
+
+      renderDocUploadGrid();
+      renderChecklist();
+      recalcRentalSummary();
+      goToStep(0);
+      showToast('Started a fresh rental application.');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateSavedBadge();
+      startFreshApplication();
+      window.addEventListener('resize', () => {
+        if (currentStep === 3) {
+          initAllSignatureCanvases();
+          redrawAllSignatures();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
